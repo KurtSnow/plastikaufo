@@ -4,109 +4,184 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Доверенные хирурги — Юлия Красюк</title>
+  <meta name="description" content="Доверенные пластические хирурги, рекомендованные консультантом по пластической хирургии Юлией Красюк. Специалисты в Краснодаре, Москве, Геленджике и Астане." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Доверенные хирурги — Юлия Красюк" />
+  <meta property="og:description" content="Врачи, с которыми Юлия Красюк работает лично и за чей подход, опыт и эстетический вкус может поручиться. Специальные условия при обращении по рекомендации." />
+  <meta property="og:locale" content="ru_RU" />
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --cream: #f7f0e8;
+      --header-bg: #f5eee6f5;
+      --card-bg: #fffaf6;
+      --photo-bg: #e8ddd4;
+      --wine: #510c1e;
+      --wine-hover: #6b152a;
+      --ink: #332524;
+      --muted: #986a65;
+      --line: #decfc4;
+      --footer-bg: #32111a;
+      --footnote-bg: #e9dcd0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f6efe8;
-      color: #4a121f;
-      line-height: 1.5;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: clip;
     }
+
+    /* Шапка — высота, фон и отступы как на index.html, справа кнопка «На главную» */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(246, 239, 232, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(74, 18, 31, 0.12);
+      z-index: 9999;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 20px;
+
+    nav {
+      max-width: 1360px;
+      min-height: 55px;
+      margin: auto;
+      padding: 10px 4vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
+
     .brand {
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-decoration: none;
-      color: #4a121f;
-      font-size: 16px;
+      color: var(--wine);
+      white-space: nowrap;
     }
+
     .back-link {
       display: inline-flex;
       align-items: center;
-      padding: 10px 20px;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 20px;
       border-radius: 999px;
-      border: 1px solid rgba(74, 18, 31, 0.25);
-      color: #4a121f;
+      border: 1px solid var(--wine);
+      color: var(--wine);
       text-decoration: none;
-      font-size: 14px;
-      transition: background 0.2s ease, color 0.2s ease;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
+
     .back-link:hover {
-      background: #4a121f;
+      background: var(--wine);
       color: #fff7f1;
+      transform: translateY(-1px);
     }
+
+    .brand:focus-visible,
+    .back-link:focus-visible,
+    .doctor-btn:focus-visible,
+    .footer a:focus-visible {
+      outline: 2px solid var(--wine);
+      outline-offset: 3px;
+    }
+
+    .footer a:focus-visible {
+      outline-color: #fff7f1;
+    }
+
     main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 20px 80px;
+      padding: 64px max(5vw, calc((100vw - 1220px) / 2)) 84px;
     }
+
     .eyebrow {
       display: block;
-      font-size: 12px;
-      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #8c6d62;
-      margin-bottom: 10px;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
+
     h1 {
-      font-size: clamp(32px, 4.5vw, 48px);
-      line-height: 1.1;
-      margin: 0 0 14px 0;
-      color: #4a121f;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(34px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.045em;
+      margin: 0 0 18px 0;
+      color: var(--wine);
     }
+
     .lead {
       font-size: 17px;
-      color: #4a3739;
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: 0.005em;
+      color: var(--ink);
       max-width: 680px;
-      margin: 0 0 40px 0;
+      margin: 0 0 18px 0;
     }
+
+    .special-note {
+      max-width: 680px;
+      margin: 0 0 42px 0;
+      padding: 16px 20px;
+      background: rgba(81, 12, 30, 0.04);
+      border-left: 3px solid var(--wine);
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--wine);
+    }
+
     .doctors-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 28px;
     }
+
     .doctor-card {
       display: flex;
       flex-direction: column;
       width: calc((100% - 56px) / 3);
-      background: #fffaf6;
-      border: 1px solid rgba(74, 18, 31, 0.14);
+      background: var(--card-bg);
+      border: 1px solid var(--line);
       border-radius: 18px;
       overflow: hidden;
+      min-width: 0;
     }
-    @media (max-width: 960px) {
-      .doctor-card {
-        width: calc((100% - 28px) / 2);
-      }
-    }
-    @media (max-width: 620px) {
-      .doctor-card {
-        width: 100%;
-      }
-    }
+
     .doctor-photo {
       aspect-ratio: 4 / 5;
-      background: #e8ddd4;
+      background: var(--photo-bg);
       overflow: hidden;
     }
+
     .doctor-photo img {
       width: 100%;
       height: 100%;
@@ -114,127 +189,261 @@
       object-position: center 20%;
       display: block;
     }
+
     .doctor-info {
       padding: 24px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
+
     .doctor-role {
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 300;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #8c6d62;
+      color: var(--muted);
       margin-bottom: 8px;
     }
+
     .doctor-name {
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 22px;
+      font-weight: 700;
       line-height: 1.25;
-      color: #4a121f;
-      margin: 0 0 10px 0;
-      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--wine);
+      margin: 0 0 12px 0;
     }
+
     .doctor-desc {
       font-size: 15px;
-      line-height: 1.5;
-      color: #4a3739;
-      margin: 0 0 20px 0;
+      font-weight: 300;
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+      color: var(--ink);
+      margin: 0 0 22px 0;
       flex-grow: 1;
     }
+
     .doctor-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: auto;
     }
+
     .doctor-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 100%;
+      min-height: 46px;
       padding: 13px 20px;
       border-radius: 999px;
-      background: #4a121f;
+      border: 1px solid var(--wine);
+      background: var(--wine);
       color: #fff7f1;
       text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      transition: background 0.2s ease, color 0.2s ease;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
+
     .doctor-btn:hover {
-      background: #66192b;
+      background: var(--wine-hover);
+      border-color: var(--wine-hover);
+      transform: translateY(-1px);
     }
+
     .doctor-btn-secondary {
       background: transparent;
-      color: #4a121f;
-      border: 1px solid rgba(74, 18, 31, 0.35);
+      color: var(--wine);
+      border-color: rgba(81, 12, 30, 0.35);
     }
+
     .doctor-btn-secondary:hover {
-      background: #4a121f;
+      background: var(--wine);
+      border-color: var(--wine);
       color: #fff7f1;
+    }
+
+    .footer {
+      background: var(--footer-bg);
+      color: #fff;
+      padding: 50px 5vw;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .footer .tiny {
+      display: block;
+      font-size: 12px;
+      opacity: 0.75;
+      margin-top: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .footer-links a {
+      color: #fff7f1;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 247, 241, 0.35);
+      padding-bottom: 3px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      border-color: #fff7f1;
+      opacity: 0.9;
+    }
+
+    .site-footnote {
+      text-align: center;
+      padding: 20px 5vw;
+      background: var(--footnote-bg);
+      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 960px) {
+      .doctor-card {
+        width: calc((100% - 28px) / 2);
+      }
+    }
+
+    @media (max-width: 920px) {
+      nav {
+        min-height: 62px;
+        padding: 13px 5vw;
+      }
+    }
+
+    @media (max-width: 780px) {
+      main {
+        padding: 44px 6vw 64px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .doctor-card {
+        width: 100%;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .special-note {
+        padding: 14px 16px;
+        margin-bottom: 32px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      nav {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .back-link {
+        min-height: 32px;
+        padding: 0 14px;
+        font-size: 10px;
+        letter-spacing: 0.05em;
+      }
+
+      .doctor-info {
+        padding: 20px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
+    <nav>
       <a class="brand" href="index.html">ЮЛИЯ КРАСЮК</a>
       <a class="back-link" href="index.html">← На главную</a>
-    </div>
+    </nav>
   </header>
 
   <main>
     <span class="eyebrow">Рекомендованные специалисты</span>
     <h1>Доверенные хирурги</h1>
-    <p class="lead" style="margin-bottom: 18px;">Врачи, с которыми я работаю лично и за чей подход, опыт и эстетический вкус могу поручиться.</p>
-<p style="max-width: 680px; margin: 0 0 40px 0; padding: 14px 18px; background: rgba(74, 18, 31, 0.05); border-left: 3px solid #4a121f; border-radius: 0 10px 10px 0; font-size: 15px; line-height: 1.5; color: #4a121f;">При обращении к любому из представленных хирургов по рекомендации Юлии Красюк для вас действуют специальные условия, позволяющие снизить стоимость операции относительно действующего прайса.</p>
+    <p class="lead">Врачи, с которыми я работаю лично и за чей подход, опыт и эстетический вкус могу поручиться.</p>
+    <p class="special-note">При обращении к любому из представленных хирургов по рекомендации Юлии Красюк для вас действуют специальные условия, позволяющие снизить стоимость операции относительно действующего прайса.</p>
 
     <div class="doctors-grid">
       <article class="doctor-card">
         <div class="doctor-photo">
-          <img src="doctor1.png" alt="Касым Кожасов" loading="lazy" />
+          <img src="doctor1.png" alt="Пластический хирург Касым Кожасов" decoding="async" />
         </div>
         <div class="doctor-info">
           <span class="doctor-role">Пластический хирург · Краснодар, Астана</span>
           <h2 class="doctor-name">Касым Кожасов</h2>
           <p class="doctor-desc">Пластический хирург, специализирующийся на эстетической хирургии лица и тела. Основные направления — маммопластика, абдоминопластика, бодилифт, блефаропластика и ринопластика. В своей работе отдаёт предпочтение естественной эстетике, гармоничным пропорциям и индивидуальному подходу к каждому пациенту.</p>
-         <div class="doctor-actions">
-  <a class="doctor-btn doctor-btn-secondary" href="https://vk.ru/wall-244080600_1" target="_blank" rel="noopener noreferrer">Подкаст</a>
-  <a class="doctor-btn" href="https://www.instagram.com/dr.kozhasov?lqvp=MXZjc2NxMGZiYzI4Mw==" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
-</div>
-        </div>
-      </article>
-
-      <article class="doctor-card">
-        <div class="doctor-photo">
-          <img src="doctor2.png" alt="Давид Погосян" loading="lazy" />
-        </div>
-        <div class="doctor-info">
-          <span class="doctor-role">Пластический хирург · Москва</span>
-          <h2 class="doctor-name">Давид Погосян</h2>
-          <p class="doctor-desc">Пластический хирург с 20-летним опытом хирургической практики. Более 7 000 проведённых операций. Основная специализация — маммопластика: увеличение, подтяжка, уменьшение и реконструкция груди. Также выполняет пластику лица и тела. Сооснователь клиники «Форма».</p>
           <div class="doctor-actions">
-            <a class="doctor-btn" href="https://www.instagram.com/doctor_pogosyan?fqnt=MTA4cG40bnFtbDRseg==" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
+            <a class="doctor-btn doctor-btn-secondary" href="https://vk.ru/wall-244080600_1" target="_blank" rel="noopener noreferrer">Подкаст</a>
+            <a class="doctor-btn" href="https://www.instagram.com/dr.kozhasov/" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
           </div>
         </div>
       </article>
 
       <article class="doctor-card">
         <div class="doctor-photo">
-          <img src="doctor3.png" alt="Астемир Маржохов" loading="lazy" />
+          <img src="doctor2.png" alt="Пластический хирург Давид Погосян" decoding="async" />
+        </div>
+        <div class="doctor-info">
+          <span class="doctor-role">Пластический хирург · Москва</span>
+          <h2 class="doctor-name">Давид Погосян</h2>
+          <p class="doctor-desc">Пластический хирург с 20-летним опытом хирургической практики. Более 7&nbsp;000 проведённых операций. Основная специализация — маммопластика: увеличение, подтяжка, уменьшение и реконструкция груди. Также выполняет пластику лица и тела. Сооснователь клиники «Форма».</p>
+          <div class="doctor-actions">
+            <a class="doctor-btn" href="https://www.instagram.com/doctor_pogosyan/" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="doctor-card">
+        <div class="doctor-photo">
+          <img src="doctor3.png" alt="Пластический хирург Астемир Маржохов" decoding="async" />
         </div>
         <div class="doctor-info">
           <span class="doctor-role">Пластический хирург · Москва</span>
           <h2 class="doctor-name">Астемир Маржохов</h2>
           <p class="doctor-desc">Пластический хирург клиники «Форма». Основные направления — маммопластика, пластика тела и ринопластика. В своей работе уделяет особое внимание безопасности, индивидуальному подходу, естественной эстетике и сопровождению пациентов на всех этапах реабилитации.</p>
           <div class="doctor-actions">
-            <a class="doctor-btn" href="https://www.instagram.com/marzhohov__?bqrl=MWl0dTFrNnNybDQxag==" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
+            <a class="doctor-btn" href="https://www.instagram.com/marzhohov__/" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
           </div>
         </div>
       </article>
 
       <article class="doctor-card">
         <div class="doctor-photo">
-          <img src="doctor4.png" alt="Антон Лесняков" loading="lazy" />
+          <img src="doctor4.png" alt="Пластический и реконструктивный хирург Антон Лесняков" loading="lazy" decoding="async" />
         </div>
         <div class="doctor-info">
           <span class="doctor-role">Пластический и реконструктивный хирург · Геленджик</span>
@@ -248,18 +457,28 @@
 
       <article class="doctor-card">
         <div class="doctor-photo">
-          <img src="doctor5.png" alt="Мария Беллини" loading="lazy" />
+          <img src="doctor5.png" alt="Пластический хирург и косметолог Мария Беллини" loading="lazy" decoding="async" />
         </div>
         <div class="doctor-info">
           <span class="doctor-role">Пластический хирург и косметолог · Москва</span>
           <h2 class="doctor-name">Мария Беллини</h2>
-          <p class="doctor-desc">Пластический хирург и косметолог с опытом работы более 10 лет. Основная специализация — эстетическая хирургия лица: эндоскопический лифтинг, SMAS-лифтинг, подтяжка лица и шеи. Сочетает современные хирургические методики и эстетический подход, уделяя особое внимание гармонии черт лица, сохранению индивидуальности и естественному омоложению.</p>
+          <p class="doctor-desc">Пластический хирург и косметолог с опытом работы более 10&nbsp;лет. Основная специализация — эстетическая хирургия лица: эндоскопический лифтинг, SMAS-лифтинг, подтяжка лица и шеи. Сочетает современные хирургические методики и эстетический подход, уделяя особое внимание гармонии черт лица, сохранению индивидуальности и естественному омоложению.</p>
           <div class="doctor-actions">
-            <a class="doctor-btn" href="https://www.instagram.com/masha_bellini?jplx=MXNkaDdwdmI0NzdldQ==" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
+            <a class="doctor-btn" href="https://www.instagram.com/masha_bellini/" target="_blank" rel="noopener noreferrer">Перейти в Instagram</a>
           </div>
         </div>
       </article>
     </div>
   </main>
+
+  <footer class="footer">
+    <div class="footer-name">КРАСЮК ЮЛИЯ АЛЕКСАНДРОВНА</div>
+    <span class="tiny">Консультант по пластической хирургии · Южный федеральный округ</span>
+    <div class="footer-links">
+      <a href="index.html">На главную</a>
+      <a href="index.html#contact">Связаться</a>
+    </div>
+  </footer>
+  <div class="site-footnote">JULIA KRASYUK · PRIVATE CONSULTING · SOUTHERN FEDERAL DISTRICT</div>
 </body>
 </html>
